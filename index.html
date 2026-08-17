@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>My Growth — Personal Growth Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <div><strong>My Growth</strong><span>Build yourself daily</span></div>
+      </div>
+      <nav>
+        <button class="nav-item active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+        <button class="nav-item" data-page="routine">✓ <span>Routine</span></button>
+        <button class="nav-item" data-page="challenge">🔥 <span>90-Day Challenge</span></button>
+        <button class="nav-item" data-page="analytics">◔ <span>Analytics</span></button>
+        <button class="nav-item" data-page="journal">✎ <span>Journal</span></button>
+        <button class="nav-item" data-page="goals">◎ <span>Goals</span></button>
+        <button class="nav-item" data-page="achievements">🏆 <span>Achievements</span></button>
+        <button class="nav-item" data-page="settings">⚙ <span>Settings</span></button>
+      </nav>
+      <div class="sidebar-card">
+        <div class="mini-avatar" id="avatarMini">R</div>
+        <div><b id="profileNameMini">Rajjak</b><small>Level <span id="levelMini">1</span> · 🔥 <span id="sideStreak">0</span></small></div>
+      </div>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-only" id="menuBtn">☰</button>
+        <div>
+          <p class="eyebrow">PERSONAL GROWTH SYSTEM</p>
+          <h1 id="pageTitle">Good morning, Rajjak 👋</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="themeBtn" title="Toggle theme">☼</button>
+          <button class="avatar" id="avatarTop">R</button>
+        </div>
+      </header>
+
+      <section class="page active-page" id="page-dashboard">
+        <div class="hero card">
+          <div>
+            <span class="pill">TODAY · <span id="todayLabel"></span></span>
+            <h2>Small steps. <em>Big change.</em></h2>
+            <p>Stay consistent, complete your routine, and watch your growth compound.</p>
+            <button class="primary-btn" id="quickAddBtn">＋ Add something</button>
+          </div>
+          <div class="ring" id="dashRing"><span id="dashPercent">0%</span><small>today</small></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat card"><span>Completed</span><b id="dashDone">0</b><small>of <span id="dashTotal">0</span> tasks</small></div>
+          <div class="stat card"><span>Current streak</span><b>🔥 <span id="dashStreak">0</span></b><small>days</small></div>
+          <div class="stat card"><span>Level</span><b>LV <span id="dashLevel">1</span></b><small>keep going</small></div>
+        </div>
+
+        <div class="section-head"><div><p class="eyebrow">TODAY</p><h2>Routine</h2></div><button class="ghost-btn" data-page="routine">View all →</button></div>
+        <div class="task-list" id="todayTasks"></div>
+
+        <div class="section-head"><div><p class="eyebrow">LAST 7 DAYS</p><h2>Momentum</h2></div></div>
+        <div class="card chart-card"><canvas id="weeklyChart"></canvas></div>
+      </section>
+
+      <section class="page" id="page-routine">
+        <div class="section-head">
+          <div><p class="eyebrow">DAILY SYSTEM</p><h2>Build your routine</h2></div>
+          <button class="primary-btn" id="addTaskBtn">＋ Add task</button>
+        </div>
+        <div class="toolbar">
+          <div class="segmented filters">
+            <button class="active filter-btn" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="morning">Morning</button>
+            <button class="filter-btn" data-filter="afternoon">Afternoon</button>
+            <button class="filter-btn" data-filter="evening">Evening</button>
+            <button class="filter-btn" data-filter="night">Night</button>
+          </div>
+          <span class="muted">Drag cards to reorder</span>
+        </div>
+        <div class="routine-list" id="routineList"></div>
+      </section>
+
+      <section class="page" id="page-challenge">
+        <div class="hero card challenge-hero">
+          <div><span class="pill">90 DAYS · CONSISTENCY</span><h2>One day at a time.</h2><p>Your challenge started on <b id="challengeStart"></b>.</p></div>
+          <div class="big-number"><b id="challengeDay">0</b><small>/ 90 days</small></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat card"><span>Progress</span><b id="challengePercent">0%</b><small>overall</small></div>
+          <div class="stat card"><span>Current streak</span><b>🔥 <span id="currentStreak">0</span></b><small>days</small></div>
+          <div class="stat card"><span>Best streak</span><b>🏆 <span id="bestStreak">0</span></b><small>days</small></div>
+        </div>
+        <div class="card progress-card"><div class="progress-top"><b>Challenge progress</b><span id="challengeProgressText">0%</span></div><div class="progress-track"><i id="challengeProgress"></i></div></div>
+        <div class="section-head"><div><p class="eyebrow">CALENDAR</p><h2>90-day map</h2></div></div>
+        <div class="challenge-grid" id="challengeGrid"></div>
+        <div class="button-row"><button class="primary-btn" id="challengeCompleteBtn">✓ Complete today</button><button class="danger-btn" id="challengeMissBtn">Mark missed</button><button class="ghost-btn" id="resetChallengeBtn">Restart challenge</button></div>
+
+        <div class="section-head"><div><p class="eyebrow">HISTORY</p><h2>Day history</h2></div></div>
+        <div class="card history-card">
+          <div class="history-picker">
+            <button class="ghost-btn" id="historyPrev">← Previous</button>
+            <input type="date" id="historyDate">
+            <button class="ghost-btn" id="historyNext">Next →</button>
+          </div>
+          <div id="dayHistory"></div>
+          <label class="day-note-label">📝 Note for this day
+            <textarea id="dayNote" placeholder="Write what happened today..."></textarea>
+          </label>
+          <button class="primary-btn" id="saveDayNote">Save day note</button>
+        </div>
+      </section>
+
+      <section class="page" id="page-analytics">
+        <div class="section-head"><div><p class="eyebrow">DATA</p><h2>Your analytics</h2></div><div class="segmented"><button class="active" data-range="7">7D</button><button data-range="30">30D</button><button data-range="90">90D</button></div></div>
+        <div class="stats-grid four">
+          <div class="stat card"><span>Average</span><b id="avgScore">0%</b></div>
+          <div class="stat card"><span>Tasks done</span><b id="totalCompleted">0</b></div>
+          <div class="stat card"><span>Best day</span><b id="bestDay">—</b></div>
+          <div class="stat card"><span>Consistency</span><b id="consistency">0%</b></div>
+        </div>
+        <div class="card chart-card large"><canvas id="analyticsChart"></canvas></div>
+        <div class="card"><h3>Category performance</h3><div id="categoryStats"></div></div>
+      </section>
+
+      <section class="page" id="page-journal">
+        <div class="section-head"><div><p class="eyebrow">REFLECTION</p><h2>Daily journal</h2></div><button class="primary-btn" id="saveJournalTop">Save entry</button></div>
+        <div class="journal-layout">
+          <div class="card">
+            <label>Date<input type="date" id="journalDate"></label>
+            <label>How are you feeling?</label>
+            <div class="mood-row"><button data-mood="😄">😄</button><button data-mood="😊" class="active">😊</button><button data-mood="😐">😐</button><button data-mood="😔">😔</button><button data-mood="😤">😤</button></div>
+            <label>What did you accomplish?<textarea id="journalAchievement" placeholder="Write your wins..."></textarea></label>
+            <label>What was difficult?<textarea id="journalProblem" placeholder="Be honest with yourself..."></textarea></label>
+            <label>What will you do tomorrow?<textarea id="journalTomorrow" placeholder="One important action..."></textarea></label>
+            <button class="primary-btn wide" id="saveJournalBtn">Save journal</button>
+          </div>
+          <div class="card"><h3>Recent entries</h3><div id="journalHistory"></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-goals">
+        <div class="section-head"><div><p class="eyebrow">DIRECTION</p><h2>Your goals</h2></div><button class="primary-btn" id="addGoalBtn">＋ Add goal</button></div>
+        <div class="goals-grid" id="goalsGrid"></div>
+      </section>
+
+      <section class="page" id="page-achievements">
+        <div class="section-head"><div><p class="eyebrow">REWARDS</p><h2>Achievements</h2></div></div>
+        <div class="goals-grid" id="achievementGrid"></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="section-head"><div><p class="eyebrow">CONTROL CENTER</p><h2>Settings</h2></div></div>
+        <div class="settings-grid">
+          <div class="card">
+            <h3>Profile</h3>
+            <label>Name<input id="settingsName"></label>
+            <label>Age<input id="settingsAge" type="number"></label>
+            <button class="primary-btn" id="saveProfileBtn">Save profile</button>
+          </div>
+          <div class="card">
+            <h3>Experience</h3>
+            <button class="setting-row" id="darkToggle"><span>Dark theme</span><i></i></button>
+            <button class="setting-row" id="animationToggle"><span>Animations</span><i></i></button>
+          </div>
+          <div class="card">
+            <h3>Data</h3>
+            <p class="muted">Your data is stored locally in this browser.</p>
+            <div class="button-row"><button class="ghost-btn" id="exportBtn">Export JSON</button><button class="ghost-btn" id="importBtn">Import JSON</button><input type="file" id="importFile" accept=".json" hidden></div>
+            <button class="danger-btn" id="clearDataBtn">Reset all data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="bottom-item active" data-page="dashboard">⌂<span>Home</span></button>
+    <button class="bottom-item" data-page="routine">✓<span>Routine</span></button>
+    <button class="bottom-item" data-page="challenge">🔥<span>Challenge</span></button>
+    <button class="bottom-item" data-page="analytics">◔<span>Stats</span></button>
+    <button class="bottom-item" id="bottomAdd">＋<span>Add</span></button>
+  </nav>
+
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"></div></div>
+  <div class="toast" id="toast"><span>✓</span><span id="toastText"></span></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
